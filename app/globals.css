@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: 250 249 246;
+    --color-foreground: 36 51 41;
+    --color-primary: 30 58 47;
+    --color-primary-foreground: 250 249 246;
+    --color-muted: 240 237 230;
+    --color-muted-foreground: 82 117 93;
+    --color-accent: 45 82 66;
+    --color-border: 200 214 204;
+    --color-ring: 63 93 73;
+    --header-height: 4.5rem;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    @apply bg-cream text-cedar-900 font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-forest tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-cedar-200 text-forest-dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .section-overlap-top {
+    @apply -mt-8 pt-8 md:-mt-12 md:pt-12;
+  }
+
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-widest text-cedar-600;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-cedar-700 md:text-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cedar-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-forest text-cream hover:bg-forest-light active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn border-2 border-forest bg-transparent text-forest hover:bg-forest hover:text-cream;
+  }
+
+  .btn-ghost {
+    @apply btn text-forest hover:bg-cedar-100;
+  }
+
+  .card {
+    @apply rounded-xl border border-cedar-200/60 bg-white p-6 shadow-soft md:p-8;
+  }
+
+  .link-underline {
+    @apply text-forest underline-offset-4 transition-colors hover:text-forest-light hover:underline;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-forest-dark/90 via-forest/75 to-forest-dark/50;
+  }
+
+  .image-card {
+    @apply relative aspect-[4/3] overflow-hidden rounded-t-xl bg-cedar-100;
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-cedar-800;
+  }
+
+  .form-input {
+    @apply mt-1.5 w-full rounded-lg border border-cedar-200/80 bg-white px-4 py-3 text-cedar-900 shadow-sm transition-colors placeholder:text-cedar-400 focus:border-cedar-500 focus:outline-none focus:ring-2 focus:ring-cedar-500/20;
+  }
+
+  .form-input-error {
+    @apply border-bark/60 focus:border-bark focus:ring-bark/20;
+  }
+
+  .form-error {
+    @apply mt-1.5 text-sm text-bark;
+  }
+}
